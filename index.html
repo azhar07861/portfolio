@@ -1,3 +1,131 @@
----
-layout: home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Azhar's portfolio — web apps, 3D experiences, and practical digital tools.">
+  <title>Azhar — Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-mark">A</span>
+        <span>AZHAR</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="https://github.com/azhar07861" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> Available for projects</p>
+        <h1>I build digital<br><em>things that work.</em></h1>
+        <p class="hero-lede">Web apps, browser experiences, and practical tools — made with a focus on clean design and useful detail.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore my work <span>↓</span></a>
+          <a class="text-link" href="https://github.com/azhar07861" target="_blank" rel="noreferrer">View GitHub <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="Decorative portfolio artwork">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="art-card art-card-main">
+          <div class="art-card-top">
+            <span class="status-dot"></span>
+            <span>LIVE PROJECT</span>
+          </div>
+          <div class="mini-interface">
+            <div class="mini-sidebar">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="mini-content">
+              <div class="mini-chart">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="mini-stats"><b></b><b></b><b></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="art-card art-card-float">
+          <span class="float-icon">✦</span>
+          <strong>Built for<br>the real world</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Skills">
+      <div class="ticker-track">
+        <span>CREATIVE DEVELOPMENT</span><b>✦</b>
+        <span>WEB APPLICATIONS</span><b>✦</b>
+        <span>3D EXPERIENCES</span><b>✦</b>
+        <span>INTERACTIVE DESIGN</span><b>✦</b>
+        <span>CREATIVE DEVELOPMENT</span><b>✦</b>
+        <span>WEB APPLICATIONS</span><b>✦</b>
+        <span>3D EXPERIENCES</span><b>✦</b>
+        <span>INTERACTIVE DESIGN</span><b>✦</b>
+      </div>
+    </section>
+
+    <section class="work section" id="work">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker">01 / SELECTED WORK</p>
+          <h2>Projects with purpose.</h2>
+        </div>
+        <div class="filters" aria-label="Filter projects">
+          <button class="filter active" type="button" data-filter="all">All <span id="project-count">13</span></button>
+          <button class="filter" type="button" data-filter="web">Web</button>
+          <button class="filter" type="button" data-filter="creative">Creative</button>
+          <button class="filter" type="button" data-filter="tools">Tools</button>
+        </div>
+      </div>
+
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="about-copy reveal">
+        <p class="section-kicker">02 / ABOUT</p>
+        <h2>Turning ideas into<br><em>things people can use.</em></h2>
+      </div>
+      <div class="about-details reveal">
+        <p>I’m a developer interested in building useful, approachable digital products — from practical business tools to playful 3D and camera experiences.</p>
+        <p>My work is grounded in clear interfaces, responsive layouts, and ideas that work beyond the first screen.</p>
+        <a class="button button-dark" href="https://github.com/azhar07861" target="_blank" rel="noreferrer">See all repositories <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="contact-inner reveal">
+        <p class="section-kicker">03 / NEXT PROJECT</p>
+        <h2>Have an idea?<br><em>Let’s make it real.</em></h2>
+        <a class="contact-link" href="https://github.com/azhar07861" target="_blank" rel="noreferrer">
+          <span>github.com/azhar07861</span><b>↗</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">A</span><span>AZHAR</span></a>
+    <p>© <span id="year"></span> Azhar. Built to work.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
