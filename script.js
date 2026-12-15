@@ -56,6 +56,28 @@ const fallbackRepos = [
   ['aframe', 'A-frame Energy Monitoring Service Bangor University', 'web']
 ];
 
+const liveSites = {
+  aframe: 'https://azhar07861.github.io/aframe/',
+  'Blocky-bear-': 'https://azhar07861.github.io/Blocky-bear-/',
+  camera: 'https://azhar07861.github.io/camera/',
+  epos: 'https://azhar07861.github.io/epos/',
+  'EPOS_point-of-sale': 'https://azhar07861.github.io/EPOS_point-of-sale/',
+  'g7x-camera-pro': 'https://azhar07861.github.io/g7x-camera-pro/',
+  Gas_certificate: 'https://azhar07861.github.io/Gas_certificate/',
+  Invoice: 'https://azhar07861.github.io/Invoice/',
+  'portfolio1.12': 'https://azhar07861.github.io/portfolio1.12/'
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
 function categoryFor(repo) {
   const name = (repo.name || '').toLowerCase();
   if (/(bear|camera|aframe)/.test(name)) return 'creative';
@@ -84,22 +106,30 @@ function renderProjects(repos) {
     const category = repo.category || categoryFor(repo);
     const label = category === 'creative' ? 'Creative project' : category === 'tools' ? 'Practical tool' : 'Web project';
     const description = repo.description || 'A project by Azhar, hosted on GitHub.';
-    const link = repo.html_url || `https://github.com/azhar07861/${name}`;
+    const source = repo.html_url || `https://github.com/azhar07861/${encodeURIComponent(name)}`;
+    const liveUrl = liveSites[name];
+    const link = liveUrl || source;
     const monogram = name.replace(/[^a-z0-9]/gi, '').slice(0, 2).toUpperCase();
 
     return `
       <article class="project-card ${index === 0 ? 'project-featured' : ''} reveal" data-category="${category}">
-        <a class="project-image" href="${link}" target="_blank" rel="noreferrer" aria-label="View ${name} on GitHub">
+        <a class="project-image" href="${escapeHtml(link)}" target="_blank" rel="noreferrer" aria-label="${liveUrl ? 'Try' : 'View'} ${escapeHtml(name)} ${liveUrl ? 'live' : 'on GitHub'}">
           <div class="repo-visual"><span class="repo-monogram">${monogram}</span></div>
-          <span class="image-label">${label}</span>
+          <span class="image-label">${liveUrl ? 'LIVE DEMO' : 'SOURCE REPOSITORY'}</span>
           <span class="project-arrow">↗</span>
         </a>
         <div class="project-info">
           <div>
             <p>${String(index + 1).padStart(2, '0')} / ${label.replace(' project', '').replace(' tool', '')}</p>
-            <h3>${titleFromName(name)}</h3>
+            <h3>${escapeHtml(titleFromName(name))}</h3>
           </div>
-          <p>${description}</p>
+          <div class="project-detail">
+            <p>${escapeHtml(description)}</p>
+            <div class="project-links">
+              ${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noreferrer">Try the live demo ↗</a>` : ''}
+              <a href="${escapeHtml(source)}" target="_blank" rel="noreferrer">Source code ↗</a>
+            </div>
+          </div>
         </div>
       </article>`;
   }).join('');

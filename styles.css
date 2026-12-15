@@ -139,7 +139,11 @@ button { font: inherit; }
 .project-info p { margin: 0; }
 .project-info > div p { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; margin-bottom: 8px; }
 .project-info h3 { margin: 0; font-size: 26px; letter-spacing: -.04em; }
-.project-info > p { max-width: 440px; color: #65655e; line-height: 1.55; font-size: 14px; }
+.project-detail { max-width: 440px; }
+.project-detail > p { color: #65655e; line-height: 1.55; font-size: 14px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+.project-links a { font-size: 12px; font-weight: 800; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+.project-links a:hover { color: #666; }
 
 .image-camera { background: #b6bdb4; display: grid; place-items: center; }
 .camera-preview { width: 48%; height: 68%; border: 16px solid #20231f; border-radius: 36px; background: radial-gradient(circle at 50% 55%, #f8d7b4 0 8%, #a8c5bd 9% 31%, #29413e 32% 44%, #151817 45%); box-shadow: 0 28px 40px rgba(23,23,19,.22); position: relative; transform: perspective(900px) rotateY(-7deg) rotateZ(2deg); }
